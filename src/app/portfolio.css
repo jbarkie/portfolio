@@ -57,7 +57,7 @@ body .App {
 }
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-typewriter-character {
-    animation: portfolio-type-letter 1ms step-end both;
+    animation: portfolio-type-letter 60ms linear both;
     animation-delay: calc(var(--character-index) * 85ms);
   }
   .portfolio-typewriter-character::after {
@@ -67,17 +67,17 @@ body .App {
     inset-inline-end: -1px;
     border-inline-end: 2px solid currentColor;
     opacity: 0;
-    animation: portfolio-type-caret 85ms step-end both;
+    animation: portfolio-type-caret 85ms linear both;
     animation-delay: calc(var(--character-index) * 85ms);
   }
 }
 @keyframes portfolio-type-letter {
   from { opacity: 0; }
-  to { opacity: 1; }
+  20%, to { opacity: 1; }
 }
 @keyframes portfolio-type-caret {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  from, 75% { opacity: 1; }
+  95%, to { opacity: 0; }
 }
 .App .social-icons {
   display: flex;
