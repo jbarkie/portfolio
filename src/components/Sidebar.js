@@ -1,21 +1,56 @@
-import React from 'react'
-import headshot from '../images/headshot.jpg'
+import React, { useRef, useState } from 'react';
+import headshot from '../images/headshot.jpg';
+
+const sections = [
+    ['about', 'About'],
+    ['experience', 'Experience'],
+    ['education', 'Education'],
+    ['skills', 'Skills'],
+    ['interests', 'Interests'],
+];
 
 export default function Sidebar() {
+    const [expanded, setExpanded] = useState(false);
+    const toggleRef = useRef(null);
+
+    function navigate(event, id) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        event.preventDefault();
+        setExpanded(false);
+        if (window.location.hash !== '#' + id) {
+            window.history.pushState(null, '', '#' + id);
+        }
+        // Complete the collapse before giving focus to the section.
+        requestAnimationFrame(() => {
+            target.focus({ preventScroll: true });
+            target.scrollIntoView();
+        });
+    }
+
+    function handleKeyDown(event) {
+        if (event.key === 'Escape' && expanded) {
+            setExpanded(false);
+            toggleRef.current?.focus();
+        }
+    }
+
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-            <a className="navbar-brand js-scroll-trigger" href="#page-top">
-            <span className="d-none d-lg-block"><img className="img-fluid img-profile rounded-circle mx-auto mb-2" src={headshot.src} alt="A headshot photograph of Joe" /></span>
+        <nav className="navbar navbar-expand-lg navbar-dark bg-primary" id="sideNav" aria-label="Portfolio" onKeyDown={handleKeyDown}>
+            <a className="navbar-brand" href="#about" onClick={(event) => navigate(event, 'about')} aria-label="Joe Barkie, About">
+                <span className="d-none d-lg-block"><img className="img-fluid img-profile rounded-circle mx-auto mb-2" src={headshot.src} alt="" /></span>
+                <span className="d-lg-none portfolio-mobile-brand">Joe Barkie</span>
             </a>
-            <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span className="navbar-toggler-icon" /></button>
-            <div className="collapse navbar-collapse" id="navbarResponsive">
-            <ul className="navbar-nav">
-                <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#about">About</a></li>
-                <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#experience">Experience</a></li>
-                <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#education">Education</a></li>
-                <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#skills">Skills</a></li>
-                <li className="nav-item"><a className="nav-link js-scroll-trigger" href="#interests">Interests</a></li>
-            </ul>
+            <button ref={toggleRef} className="navbar-toggler" type="button" aria-controls="navbarResponsive" aria-expanded={expanded} aria-label="Toggle navigation" onClick={() => setExpanded(!expanded)}>
+                <span className="navbar-toggler-icon" aria-hidden="true" />
+            </button>
+            <div className={'collapse navbar-collapse' + (expanded ? ' show' : '')} id="navbarResponsive">
+                <ul className="navbar-nav">
+                    {sections.map(([id, label]) => (
+                        <li key={id} className="nav-item"><a className="nav-link" href={'#' + id} onClick={(event) => navigate(event, id)}>{label}</a></li>
+                    ))}
+                </ul>
             </div>
         </nav>
     );

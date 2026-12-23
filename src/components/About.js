@@ -6,12 +6,13 @@ import SocialIcons from '../models/SocialIcons';
 export default function About() {
     return (
         <div>
-        <section className="resume-section" id="about">
+        <section className="resume-section" id="about" tabIndex={-1} aria-labelledby="about-heading">
             <div className="resume-section-content">
                 <MobileProfilePicture />
                 <MainHeading />
+                <p className="portfolio-hero-role">Senior Software Developer</p>
                 <p className="lead mb-5" id="about-p">
-                I am a Senior Software Developer at Progressive Insurance based in Fort Collins, Colorado. I design and deliver full-stack features for the direct-to-consumer insurance quoting platform using Angular, TypeScript, C#, and .NET. My work also focuses on agentic AI, automation, developer productivity, and digital accessibility. I graduated from Colorado State University in December 2023 with a degree in Computer Science, and enjoy mentoring early-career developers and exploring ways to make software development more efficient and enjoyable.
+                I’m a full-stack developer at Progressive Insurance in Fort Collins, Colorado, building customer-facing software with Angular, TypeScript, C#, and .NET. My current work explores agentic AI, automation, and developer productivity. I’m a Colorado State University computer science graduate and enjoy mentoring developers and improving digital accessibility.
                 </p>
                 <div className="social-icons">
                     {SocialIcons.map((details, index) => <SocialMediaLinks key={index} {...details} />)}
@@ -26,7 +27,7 @@ export default function About() {
 function SocialMediaLinks({ name, icon, href }) {
     return (
         <a className="social-icon" href={href} aria-label={name}>
-            <FontAwesomeIcon icon={icon} />
+            <FontAwesomeIcon icon={icon} aria-hidden="true" />
         </a>
     );
 };
@@ -41,13 +42,8 @@ function MobileProfilePicture() {
 
 function MainHeading() {
     return (
-        <h1>
-            Hello, I'm <br className="about-mobile-view" />
-            <span className="text-primary">
-                <p className="typewrite" data-period="2000" data-type='[ " Joe Barkie.", " a senior software developer.", " a Colorado State alum.", " pleased to meet you!"]'>
-                <span className="wrap"></span>
-                </p>
-            </span>
+        <h1 className="portfolio-hero-heading" id="about-heading">
+            Joe <span className="text-primary">Barkie</span>
         </h1>
     );
 };

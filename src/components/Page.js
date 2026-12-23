@@ -7,12 +7,12 @@ import Interests from './Interests';
 
 export default function Page() {
     return (
-        <div className="container-fluid p-0">
+        <main className="container-fluid p-0 portfolio-main" id="main-content" tabIndex={-1}>
             <About></About>
             <Experience></Experience>
             <Education></Education>
             <Skills></Skills>
             <Interests></Interests>
-        </div>
+        </main>
     );
 };

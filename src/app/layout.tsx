@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import React from "react";
 import "./styles.css";
-import ClientScripts from "./ClientScripts";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -35,7 +34,6 @@ export default function RootLayout({
     <html lang="en" className={`${sofia.variable} ${mulish.variable}`}>
       <body id="page-top">
         <div id="root">{children}</div>
-        <ClientScripts />
       </body>
     </html>
   );
