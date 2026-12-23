@@ -5,8 +5,8 @@ import { faCheck } from '@fortawesome/free-solid-svg-icons';
 
 export default function Skills() {
     const icons = [faJava, faPython, faReact, faAngular, faSquareJs, faHtml5, faNodeJs, faAws, faGithub, faLinux, faApple, faWindows];
-    const programmingLanguages = ['Python', 'Java', 'C', 'C++', 'C#', 'React', 'JavaScript', 'SQL', 'Bash', 'HTML', 'CSS'];
-    const tools = ['Agile Development & Scrum', 'ASP.NET MVC', 'Angular', 'Docker', 'AWS', 'DynamoDB', 'Postman', 'SpecFlow', 'Selenium', 'JUnit', 'Microsoft SQL Server'];
+    const programmingLanguages = ['Python', 'Java', 'C', 'C++', 'C#', 'React', 'JavaScript', 'TypeScript', 'SQL', 'Bash', 'HTML', 'CSS'];
+    const tools = ['Agile Development & Scrum', '.NET / ASP.NET MVC', 'Angular', 'NgRx & Angular Signals', 'Agentic AI & Automation', 'Retrieval-Augmented Generation (RAG)', 'Digital Accessibility (WCAG)', 'Docker', 'AWS', 'DynamoDB', 'Postman', 'SpecFlow', 'Selenium', 'JUnit', 'Microsoft SQL Server'];
 
     return (
         <>

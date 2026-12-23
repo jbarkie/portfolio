@@ -1,12 +1,33 @@
 const Jobs = [
     {
-        title: "Software Developer Associate",
+        title: "IT Software Developer Senior",
         company: "Progressive Insurance",
-        date: "January 2024 - Present",
+        date: "November 2026 - Present",
         description: [
-            "Contributed to the development and delivery of a brand new quoting process for motorcycle insurance, simplifying the customer experience.",
-            "Accelerated project velocity, leading to the delivery of the project over a month ahead of schedule, resulting in significant time and cost savings for the business.",
-            "Trained and appointed as the Accessibility Advocate for my team, ensuring adherence to WCAG 2.0 standards in all code contributions."
+            "Joined an experimental AI-enabled engineering team to design and deliver full-stack features for Progressive's online insurance quoting platform using agentic AI tools and lightweight development practices.",
+            "Develop reusable AI-driven workflows to reduce manual intervention across requirements analysis, implementation, testing, code review, and deployment.",
+            "Built an automated feedback and reporting platform to help engineering leadership evaluate AI adoption and inform broader development practices."
+        ]
+    },
+    {
+        title: "IT Software Developer",
+        company: "Progressive Insurance",
+        date: "May 2025 - November 2026",
+        description: [
+            "Developed and delivered customer-facing features for auto and renters insurance using Angular, TypeScript, C#, and .NET, from requirements refinement through production deployment.",
+            "Co-developed a retrieval-augmented generation (RAG) documentation chatbot adopted across six internal documentation sites.",
+            "Served as an Accessibility Champion, improving customer-facing applications and establishing accessibility testing guidance.",
+            "Mentored incoming software developers through Progressive's Ambassador Program."
+        ]
+    },
+    {
+        title: "IT Software Developer Associate",
+        company: "Progressive Insurance",
+        date: "January 2024 - May 2025",
+        description: [
+            "Developed and maintained full-stack features for Progressive's online insurance quoting platform, serving millions of customers annually.",
+            "Led design and implementation of quote retrieval for the new renters insurance experience, enabling customers to resume saved quotes.",
+            "Contributed to a new motorcycle insurance quoting process that was delivered more than a month ahead of schedule."
         ]
     },
     {

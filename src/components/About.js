@@ -11,7 +11,7 @@ export default function About() {
                 <MobileProfilePicture />
                 <MainHeading />
                 <p className="lead mb-5" id="about-p">
-                I am a software developer based in Fort Collins, Colorado, currently working for Progressive Insurance. I graduated from Colorado State University in December 2023 with a degree in Computer Science. I am passionate for all things technology, and have valuable experience in full-stack development using technologies like ASP.NET MVC, Java, React, Angular, SQL, AWS, and Docker. Although I am just starting my career, I am eager to learn and grow in my journey towards becoming a proficient and versatile software engineer.
+                I am a Senior Software Developer at Progressive Insurance based in Fort Collins, Colorado. I design and deliver full-stack features for the direct-to-consumer insurance quoting platform using Angular, TypeScript, C#, and .NET. My work also focuses on agentic AI, automation, developer productivity, and digital accessibility. I graduated from Colorado State University in December 2023 with a degree in Computer Science, and enjoy mentoring early-career developers and exploring ways to make software development more efficient and enjoyable.
                 </p>
                 <div className="social-icons">
                     {SocialIcons.map((details, index) => <SocialMediaLinks key={index} {...details} />)}
@@ -44,7 +44,7 @@ function MainHeading() {
         <h1>
             Hello, I'm <br className="about-mobile-view" />
             <span className="text-primary">
-                <p className="typewrite" data-period="2000" data-type='[ " Joe Barkie.", " a software developer.", " a Colorado State alum.", " pleased to meet you!"]'>
+                <p className="typewrite" data-period="2000" data-type='[ " Joe Barkie.", " a senior software developer.", " a Colorado State alum.", " pleased to meet you!"]'>
                 <span className="wrap"></span>
                 </p>
             </span>

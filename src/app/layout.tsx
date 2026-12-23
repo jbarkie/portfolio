@@ -9,8 +9,8 @@ config.autoAddCss = false;
 import { Sofia_Sans_Extra_Condensed, Mulish } from "next/font/google";
 
 export const metadata: Metadata = {
-  title: "Joseph Barkie: Software Developer",
-  description: "Joseph Barkie, Software Developer at Progressive",
+  title: "Joseph Barkie: Senior Software Developer",
+  description: "Joseph Barkie, Senior Software Developer at Progressive Insurance",
   authors: [{ name: "Joseph Barkie" }],
 };
 
