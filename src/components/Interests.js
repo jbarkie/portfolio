@@ -8,7 +8,7 @@ export default function Interests() {
             <div className="interests-copy">
                 <div className="resume-section-content">
                     <h2 className="mb-3" id="interests-heading">Interests</h2>
-                    <p>When I'm not working or studying, you might find me playing guitar, listening to  music, or outside catching some sunshine. I am an avid collector of vinyl records, my favorite lately being <em>Mud Slide Slim and the Blue Horizon</em> by James Taylor. I love to be outside as much as possible, whether I am hiking, biking, snowboarding, or reading a book in my hammock!</p>
+                    <p>Outside work, I love playing guitar, collecting vinyl (recent favorite: <em>Mud Slide Slim and the Blue Horizon</em> by James Taylor), hiking, biking, snowboarding, and reading in my hammock.</p>
                 </div>
             </div>
             <div className="interests-image">

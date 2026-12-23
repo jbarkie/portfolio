@@ -18,6 +18,9 @@ export default function Sidebar() {
         if (!navRef.current) return;
         const height = Math.ceil(navRef.current.getBoundingClientRect().height);
         document.documentElement.style.setProperty("--portfolio-sticky-height", `${height}px`);
+        if (!navRef.current.querySelector(".navbar-collapse.show")) {
+            document.documentElement.style.setProperty("--portfolio-section-header-height", `${height}px`);
+        }
     }
 
     useEffect(() => {
@@ -27,6 +30,7 @@ export default function Sidebar() {
         return () => {
             observer.disconnect();
             document.documentElement.style.removeProperty("--portfolio-sticky-height");
+            document.documentElement.style.removeProperty("--portfolio-section-header-height");
         };
     }, []);
 

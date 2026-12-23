@@ -11,8 +11,8 @@ export default function About() {
                 <MobileProfilePicture />
                 <MainHeading />
                 <AnimatedRole />
-                <p className="lead mb-5" id="about-p">
-                I’m a full-stack developer at Progressive Insurance in Fort Collins, Colorado, building customer-facing software with Angular, TypeScript, C#, and .NET. My current work explores agentic AI, automation, and developer productivity. I’m a Colorado State University computer science graduate and enjoy mentoring developers and improving digital accessibility.
+                <p className="lead portfolio-about-copy" id="about-p">
+                I’m a senior software developer at Progressive Insurance in Fort Collins, Colorado, working across full-stack development, agentic AI, and automation. I’m a CSU computer science graduate passionate about accessibility and mentoring developers.
                 </p>
                 <div className="social-icons">
                     {SocialIcons.map((details, index) => <SocialMediaLinks key={index} {...details} />)}
