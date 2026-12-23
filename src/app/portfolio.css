@@ -50,6 +50,35 @@ body .App {
   font-weight: 700;
   color: #343a40;
 }
+/* Reveal letters once, without changing their size, position or line breaks. */
+.portfolio-typewriter-character {
+  position: relative;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-typewriter-character {
+    animation: portfolio-type-letter 1ms step-end both;
+    animation-delay: calc(var(--character-index) * 85ms);
+  }
+  .portfolio-typewriter-character::after {
+    content: "";
+    position: absolute;
+    inset-block: .1em;
+    inset-inline-end: -1px;
+    border-inline-end: 2px solid currentColor;
+    opacity: 0;
+    animation: portfolio-type-caret 85ms step-end both;
+    animation-delay: calc(var(--character-index) * 85ms);
+  }
+}
+@keyframes portfolio-type-letter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes portfolio-type-caret {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 .App .social-icons {
   display: flex;
   flex-wrap: wrap;
@@ -102,10 +131,11 @@ body .App {
 }
 @media (max-width: 991px) {
   body:has(.portfolio-main) { padding-top: 0; }
-  #sideNav { position: relative; }
-  #sideNav .navbar-brand { margin-right: 0; }
+  html { scroll-padding-top: calc(var(--portfolio-sticky-height, 4rem) + .5rem); }
+  #sideNav { position: sticky; top: 0; z-index: 1030; }
+  #sideNav .navbar-brand { margin-right: 0; flex: 1 1 0; min-width: 0; white-space: normal; }
   #sideNav .navbar-toggler { flex-shrink: 0; }
-  #sideNav .navbar-collapse { max-height: none; }
+  #sideNav .navbar-collapse { max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain; }
   .App section.resume-section { padding-block: 2.5rem; }
   .portfolio-hero-heading { clear: both; }
   .App .about-mobile-view { float: none; max-width: min(45%, 8rem); margin: 0 0 1rem; }

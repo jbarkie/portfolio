@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import headshot from '../images/headshot.jpg';
 
 const sections = [
@@ -12,6 +12,23 @@ const sections = [
 export default function Sidebar() {
     const [expanded, setExpanded] = useState(false);
     const toggleRef = useRef(null);
+    const navRef = useRef(null);
+
+    function syncNavHeight() {
+        if (!navRef.current) return;
+        const height = Math.ceil(navRef.current.getBoundingClientRect().height);
+        document.documentElement.style.setProperty("--portfolio-sticky-height", `${height}px`);
+    }
+
+    useEffect(() => {
+        syncNavHeight();
+        const observer = new ResizeObserver(syncNavHeight);
+        if (navRef.current) observer.observe(navRef.current);
+        return () => {
+            observer.disconnect();
+            document.documentElement.style.removeProperty("--portfolio-sticky-height");
+        };
+    }, []);
 
     function navigate(event, id) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -24,6 +41,7 @@ export default function Sidebar() {
         }
         // Complete the collapse before giving focus to the section.
         requestAnimationFrame(() => {
+            syncNavHeight();
             target.focus({ preventScroll: true });
             target.scrollIntoView();
         });
@@ -36,8 +54,14 @@ export default function Sidebar() {
         }
     }
 
+    function handleBlur(event) {
+        if (expanded && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+            setExpanded(false);
+        }
+    }
+
     return (
-        <nav className="navbar navbar-expand-lg navbar-dark bg-primary" id="sideNav" aria-label="Portfolio" onKeyDown={handleKeyDown}>
+        <nav ref={navRef} className="navbar navbar-expand-lg navbar-dark bg-primary" id="sideNav" aria-label="Portfolio" onKeyDown={handleKeyDown} onBlur={handleBlur}>
             <a className="navbar-brand" href="#about" onClick={(event) => navigate(event, 'about')} aria-label="Joe Barkie, About">
                 <span className="d-none d-lg-block"><img className="img-fluid img-profile rounded-circle mx-auto mb-2" src={headshot.src} alt="" /></span>
                 <span className="d-lg-none portfolio-mobile-brand">Joe Barkie</span>

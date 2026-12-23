@@ -10,7 +10,7 @@ export default function About() {
             <div className="resume-section-content">
                 <MobileProfilePicture />
                 <MainHeading />
-                <p className="portfolio-hero-role">Senior Software Developer</p>
+                <AnimatedRole />
                 <p className="lead mb-5" id="about-p">
                 I’m a full-stack developer at Progressive Insurance in Fort Collins, Colorado, building customer-facing software with Angular, TypeScript, C#, and .NET. My current work explores agentic AI, automation, and developer productivity. I’m a Colorado State University computer science graduate and enjoy mentoring developers and improving digital accessibility.
                 </p>
@@ -47,3 +47,20 @@ function MainHeading() {
         </h1>
     );
 };
+
+const role = 'Senior Software Developer';
+
+function AnimatedRole() {
+    return (
+        <p className="portfolio-hero-role">
+            <span className="visually-hidden">{role}</span>
+            <span aria-hidden="true" className="portfolio-typewriter">
+                {Array.from(role, (character, index) => (
+                    <span key={index} className="portfolio-typewriter-character" style={{ '--character-index': index }}>
+                        {character}
+                    </span>
+                ))}
+            </span>
+        </p>
+    );
+}
