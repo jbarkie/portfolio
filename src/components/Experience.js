@@ -25,14 +25,20 @@ export default function Experience() {
                                     <p className="portfolio-experience-summary">{job.summary}</p>
                                     <details className="portfolio-experience-details">
                                         <summary>Career timeline &amp; highlights</summary>
-                                        <ul className="portfolio-roles">
-                                            {job.roles.map((role) => (
-                                                <li key={role.title}><Role {...role} /></li>
-                                            ))}
-                                        </ul>
-                                        <ul className="portfolio-highlights">
-                                            {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
-                                        </ul>
+                                        <div className="portfolio-disclosure-group">
+                                            <h4>Earlier roles</h4>
+                                            <ul className="portfolio-roles" role="list">
+                                                {job.roles.slice(1).map((role) => (
+                                                    <li key={role.title}><Role {...role} /></li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                        <div className="portfolio-disclosure-group">
+                                            <h4>Selected highlights</h4>
+                                            <ul className="portfolio-highlights">
+                                                {job.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                                            </ul>
+                                        </div>
                                     </details>
                                 </>
                             ) : (

@@ -110,13 +110,24 @@ body .App {
   outline: 3px solid #343a40;
   outline-offset: 3px;
 }
-.portfolio-experience-details[open] .portfolio-roles { margin-top: .5rem; }
+.portfolio-disclosure-group { margin-top: .75rem; }
+.portfolio-disclosure-group + .portfolio-disclosure-group {
+  border-top: 1px solid #d6d8db;
+  padding-top: .85rem;
+}
+.portfolio-disclosure-group h4 {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  margin-bottom: .6rem;
+}
 .portfolio-roles {
   list-style: none;
   padding-left: 0;
-  margin: 0 0 .75rem;
+  margin: 0;
   display: grid;
-  gap: .4rem;
+  gap: .65rem;
 }
 .portfolio-roles li { min-width: 0; }
 .portfolio-roles .portfolio-role-line { justify-content: space-between; }
@@ -156,6 +167,12 @@ body .App {
     min-block-size: calc(100vh - var(--portfolio-section-header-height, 4rem) - .5rem);
     min-block-size: calc(100svh - var(--portfolio-section-header-height, 4rem) - .5rem);
     padding-block: 1.5rem;
+  }
+  #experience .portfolio-employer:first-of-type > .portfolio-role-line,
+  .portfolio-experience-details .portfolio-role-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .1rem;
   }
   .App #experience .portfolio-employer + .portfolio-employer { margin-top: .75rem; padding-top: .75rem; }
   .App #about .portfolio-about-copy { margin-bottom: 1.25rem; }

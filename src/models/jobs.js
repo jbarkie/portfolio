@@ -1,7 +1,7 @@
 const Jobs = [
     {
         company: "Progressive Insurance",
-        summary: "Started as an intern; now a senior developer building customer-facing software and AI workflows. Co-developed a RAG chatbot used across six internal sites.",
+        summary: "Full-stack insurance quoting, AI-enabled engineering, and developer productivity.",
         roles: [
             { title: "IT Software Developer Senior", date: "Nov 2026 – Present" },
             { title: "IT Software Developer", date: "May 2025 – Nov 2026" },
