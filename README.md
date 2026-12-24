@@ -24,7 +24,10 @@ They also run on every pull request, and before each deploy.
 
 When a pull request's tests pass, its build is published to a temporary public address on Cloudflare Workers. Use the "View deployment" link on the pull request. The preview is deleted when the pull request closes.
 
-This needs two secrets in the repository's `preview` environment (Settings → Environments): `CLOUDFLARE_API_TOKEN`, with only the "Workers Scripts: Edit" permission, and `CLOUDFLARE_ACCOUNT_ID`.
+This needs a Cloudflare Worker named `portfolio-preview`, with its main `workers.dev` address off and Preview URLs on. It also needs two secrets in the repository's `preview` environment (Settings → Environments):
+
+- `CLOUDFLARE_API_TOKEN`: an account API token with the Workers Editor role on that Worker only, so it can't reach other Workers in the account
+- `CLOUDFLARE_ACCOUNT_ID`
 
 ## Building & Deployment
 
