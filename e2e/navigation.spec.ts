@@ -1,13 +1,25 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const sections = ['about', 'experience', 'education', 'skills', 'interests'];
 
 const toggle = (page: Page) => page.getByRole('button', { name: 'Toggle navigation' });
 const link = (page: Page, id: string) => page.locator(`.portfolio-scrollspy a[href="#${id}"]`);
 
+// Press the middle of a nav control, as a person would. Playwright's click() and tap()
+// can scroll the page first, even though the sticky nav is already on screen, and that
+// changes which section is current.
+async function press(page: Page, control: Locator) {
+  await expect(control).toBeInViewport();
+  const box = (await control.boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  if (test.info().project.use.hasTouch) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+}
+
 async function openMenu(page: Page) {
   if (!(await toggle(page).isVisible())) return; // desktop: the links always show
-  if ((await toggle(page).getAttribute('aria-expanded')) === 'false') await toggle(page).click();
+  if ((await toggle(page).getAttribute('aria-expanded')) === 'false') await press(page, toggle(page));
   await expect(link(page, 'about')).toBeVisible();
 }
 
@@ -72,16 +84,15 @@ test('marks About as current on every load', async ({ page }) => {
   }
 });
 
-test('selecting a link moves to that section and keeps it current', async ({ page, isMobile }) => {
+test('selecting a link moves to that section and keeps it current', async ({ page }) => {
   for (const id of ['experience', 'education', 'skills', 'interests', 'skills', 'about']) {
     await openMenu(page);
-    if (isMobile) await link(page, id).tap();
-    else await link(page, id).click();
+    await press(page, link(page, id));
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
     await expect(page.locator(`section#${id}`)).toBeFocused();
     await settle(page);
     await expect(page.locator(`section#${id}`)).toBeInViewport();
-    // On mobile this reopens the menu, which shifts the page.
+    // On mobile this reopens the menu.
     await openMenu(page);
     await expectCurrent(page, id);
   }
@@ -93,9 +104,11 @@ test('scrolling visits every section in order', async ({ page }) => {
   const seen = ['about'];
   for (const step of [100, -100]) {
     for (let moved = true; moved;) {
-      moved = await page.evaluate((top) => {
+      moved = await page.evaluate(async (top) => {
         const before = window.scrollY;
         window.scrollBy({ top, behavior: 'instant' });
+        // Give the scrollspy a few frames to react before reading it.
+        for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame);
         return window.scrollY !== before;
       }, step);
       await expect.poll(async () => {
@@ -112,7 +125,7 @@ test('scrolling visits every section in order', async ({ page }) => {
 
 test('scrolling after selecting a link updates the current section', async ({ page }) => {
   await openMenu(page);
-  await link(page, 'experience').click();
+  await press(page, link(page, 'experience'));
   await settle(page);
   await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
   await openMenu(page);
@@ -122,7 +135,7 @@ test('scrolling after selecting a link updates the current section', async ({ pa
 test('mobile menu closes after a choice and with Escape', async ({ page }) => {
   test.skip(!(await toggle(page).isVisible()), 'the menu only collapses on small screens');
   await openMenu(page);
-  await link(page, 'education').click();
+  await press(page, link(page, 'education'));
   await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
   await openMenu(page);
   await page.keyboard.press('Escape');
