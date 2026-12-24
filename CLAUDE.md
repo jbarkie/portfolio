@@ -26,6 +26,7 @@ There is no test suite.
 
 ### Components (`src/components/`)
 - **Sidebar.js** - Nav with the section links. Desktop shows the headshot in a fixed sidebar; mobile uses a sticky top bar with a menu toggle. The menu's open state, Escape to close and closing on link click are all handled in React. No Bootstrap JS is loaded.
+  - Scrollspy: the link for the section in view gets a thick underline and `aria-current="true"`. Chrome/Edge 140+ use native CSS (`scroll-target-group: auto` + `:target-current`) and copy the result into `aria-current` on `scrollend`. Other browsers use an `IntersectionObserver` fallback that adds a `.target-current` class. Pattern from Chrome's Modern Web Guidance scrollspy guide.
 - **Page.js** - The `<main>` landmark, composing the sections in order: About, Experience, Education, Skills, Interests
 - **About.js** - Name heading, the CSS-only typewriter role line (screen readers get the plain text), intro copy and social links
 - **Experience.js** - One entry per employer. With several roles, earlier roles and highlights sit in a collapsed `<details>` so each section stays a consistent size for navigation
