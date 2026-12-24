@@ -11,6 +11,16 @@ body .App {
 #sideNav .nav-link:focus,
 #sideNav .navbar-brand { color: #fff; }
 #sideNav .nav-link:hover, #sideNav .nav-link:focus-visible { text-decoration: underline; }
+/* Scrollspy: Chrome/Edge 140+ track the current section natively; other browsers
+   get the .target-current class from Sidebar.js. Keep both in one :is() so browsers
+   that don't know :target-current still apply the rule. The thick underline means
+   the state isn't shown by color alone. */
+#sideNav .portfolio-scrollspy { scroll-target-group: auto; }
+#sideNav .nav-link:is(:target-current, .target-current) {
+  text-decoration-line: underline;
+  text-decoration-thickness: .2em;
+  text-underline-offset: .35em;
+}
 #sideNav .navbar-toggler {
   color: #fff;
   border: 2px solid #fff;
