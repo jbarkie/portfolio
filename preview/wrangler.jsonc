@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Hosts pull request previews only. josephbarkie.com is served by GitHub Pages.
+  "name": "portfolio-preview",
+  "compatibility_date": "2026-12-01",
+  // Only the per-PR preview addresses are reachable. The Worker has no main address.
+  "workers_dev": false,
+  "preview_urls": true,
+  // Required by `wrangler preview`. A static site has nothing to set here.
+  "previews": {},
+  "send_metrics": false,
+  "assets": {
+    "directory": "../build",
+    "not_found_handling": "404-page"
+  }
+}

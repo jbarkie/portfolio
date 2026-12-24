@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/preview/node_modules
 /.pnp
 .pnp.js
 
@@ -28,3 +29,6 @@ yarn-error.log*
 # next.js
 .next
 next-env.d.ts
+
+# cloudflare
+.wrangler

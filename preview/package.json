@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-preview",
+  "private": true,
+  "description": "Publishes pull request previews to Cloudflare Workers. Kept apart from the site's own dependencies.",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
