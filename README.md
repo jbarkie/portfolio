@@ -20,6 +20,12 @@ npm test                # Run the browser tests against build/
 
 They also run on every pull request, and before each deploy.
 
+## Pull request previews
+
+When a pull request's tests pass, its build is published to a temporary public address on Cloudflare Workers. Use the "View deployment" link on the pull request. The preview is deleted when the pull request closes.
+
+This needs two secrets in the repository's `preview` environment (Settings → Environments): `CLOUDFLARE_API_TOKEN`, with only the "Workers Scripts: Edit" permission, and `CLOUDFLARE_ACCOUNT_ID`.
+
 ## Building & Deployment
 
 ```bash
