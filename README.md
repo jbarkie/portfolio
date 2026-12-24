@@ -17,6 +17,6 @@ npm run build   # Create production build in build/
 npm run deploy  # Build and deploy to GitHub Pages
 ```
 
-Deployment also runs automatically via GitHub Actions on every push to `main` that includes changes to `src/`, `public/`, `package.json`, or workflow files.
+Deployment also runs automatically via GitHub Actions on every push to `main` that includes changes to `src/`, `public/`, `package.json`, the lockfiles, or workflow files.
 
 Copyright (c) 2023-2026 Joseph Barkie.

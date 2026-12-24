@@ -4,53 +4,53 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal portfolio website built with React and Create React App, deployed to GitHub Pages at josephbarkie.com. This is a single-page application showcasing resume information with static content rendered from data models.
+Personal portfolio website built with Next.js (App Router) and React, exported as a static site and deployed to GitHub Pages at josephbarkie.com. It is a single page of resume sections rendered from data models.
 
 ## Common Commands
 
 ```bash
-# Development
-npm start          # Start dev server at http://localhost:3000
-yarn start         # Alternative using yarn
-
-# Testing
-npm test           # Run tests in watch mode
-yarn test          # Alternative using yarn
-
-# Building & Deployment
-npm run build      # Create production build in build/
-npm run deploy     # Build and deploy to GitHub Pages (gh-pages branch)
-yarn run deploy    # Alternative using yarn
+npm run dev      # Start dev server at http://localhost:3000
+npm run build    # Static export to build/
+npm start        # Serve build/ locally
+npm run deploy   # Build and deploy to GitHub Pages (gh-pages branch)
 ```
+
+There is no test suite.
 
 ## Architecture
 
-### Component Structure
-- **App.js** - Root component handling route validation (only "/" is valid)
-- **Page.js** - Main page container that composes all resume sections in order:
-  - About
-  - Experience
-  - Education
-  - Skills
-  - Interests
-- **Sidebar.js** - Navigation sidebar (likely contains profile info and section links)
-- **NotFound.js** - 404 page shown for invalid routes
+### Entry points
+- **src/app/layout.tsx** - Root layout: metadata, fonts (Sofia Sans Extra Condensed, Mulish), Bootstrap and Font Awesome CSS
+- **src/app/page.tsx** - Renders `ClientOnly` from `src/app/client.tsx`, which loads `src/App.js` with `next/dynamic` and `ssr: false`, so the whole app renders in the browser
+- **src/App.js** - Validates the route (only "/" is valid, otherwise `NotFound`), then renders the skip link, `Sidebar` and `Page`
 
-### Data Models Pattern
-Content is separated from components using model files in `src/models/`:
-- **Jobs.js** - Array of job experience objects with title, company, date, description[]
-- **Schools.js** - Array of education objects with school, degree, date, gpa, honor
-- **SocialIcons.js** - Social media links data
+### Components (`src/components/`)
+- **Sidebar.js** - Nav with the section links. Desktop shows the headshot in a fixed sidebar; mobile uses a sticky top bar with a menu toggle. The menu's open state, Escape to close and closing on link click are all handled in React. No Bootstrap JS is loaded.
+- **Page.js** - The `<main>` landmark, composing the sections in order: About, Experience, Education, Skills, Interests
+- **About.js** - Name heading, the CSS-only typewriter role line (screen readers get the plain text), intro copy and social links
+- **Experience.js** - One entry per employer. With several roles, earlier roles and highlights sit in a collapsed `<details>` so each section stays a consistent size for navigation
+- **Education.js**, **Skills.js**, **Interests.js**, **NotFound.js**
 
-Components import and map over these model arrays to render content. To update resume content, modify the relevant model file, not the component.
+Each section has `tabIndex={-1}` and `aria-labelledby` so nav links can move focus to it.
+
+### Data Models (`src/models/`)
+Content is separated from components. To update resume content, edit the model, not the component.
+- **jobs.js** - `{ company, summary?, roles: [{ title, date }], highlights: [] }`. `roles[0]` is the current role. `summary` shows only for employers with more than one role; otherwise `highlights[0]` is shown.
+- **schools.js** - `{ school, degree, date, gpa, honor }`
+- **SocialIcons.js** - `{ name, icon, href }`
+- Skills groups are defined at the top of `src/components/Skills.js`.
 
 ### Styling
-Uses Bootstrap CSS classes (container-fluid, flex utilities, etc.) with custom CSS in `src/static/css/styles.css`. The design is responsive with mobile-specific date range classes.
+- `src/static/css/styles.css` and `src/app/styles.css` - Start Bootstrap Resume theme styles
+- `src/app/portfolio.css` - Site-specific overrides (accent color, focus styles, typewriter, mobile layout). Imported last in `App.js` so it wins over the theme.
+- Animations are turned off under `prefers-reduced-motion: reduce`.
+
+### Accessibility
+Keep WCAG AA in mind for every change: visible focus styles, text contrast of at least 4.5:1 (the accent `#a4470e` is about 6:1 on white), decorative icons and images marked `aria-hidden` or `alt=""`, and keyboard access for anything interactive.
 
 ### Deployment
-- GitHub Pages deployment configured via `gh-pages` package
-- GitHub Actions workflow (`.github/workflows/deploy.yml`) automatically deploys when changes are pushed to main branch
-  - Only triggers on content changes: `src/`, `public/`, `package.json`, `package-lock.json`, `yarn.lock`
+- `next.config.ts` sets `output: "export"` and `distDir: "build"`
+- GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys on every push to `main` that changes `src/`, `public/`, `package.json`, `package-lock.json`, `yarn.lock` or workflow files
   - Documentation changes (CLAUDE.md, README.md) do NOT trigger deployment
-- Manual deployment: Run `npm run deploy` to build and deploy to gh-pages branch
-- CNAME file in public/ ensures custom domain (josephbarkie.com) persists after deployment
+  - Every such push to `main` goes live, so use a branch and PR for anything you want to review first
+- `public/CNAME` keeps the custom domain (josephbarkie.com) after each deploy
