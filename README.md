@@ -10,6 +10,16 @@ The purpose of this project is to highlight my resume and to help further my kno
 npm run dev     # Start dev server at http://localhost:3000
 ```
 
+## Testing
+
+```bash
+npx playwright install  # First time only: download the test browsers
+npm run build
+npm test                # Run the browser tests against build/
+```
+
+They also run on every pull request, and before each deploy.
+
 ## Building & Deployment
 
 ```bash

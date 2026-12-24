@@ -12,10 +12,15 @@ Personal portfolio website built with Next.js (App Router) and React, exported a
 npm run dev      # Start dev server at http://localhost:3000
 npm run build    # Static export to build/
 npm start        # Serve build/ locally
+npm test         # Browser tests against build/ (run npm run build first)
 npm run deploy   # Build and deploy to GitHub Pages (gh-pages branch)
 ```
 
-There is no test suite.
+## Testing
+
+Playwright tests in `e2e/` cover navigation and the scrollspy, at desktop and mobile sizes, in Chromium, Firefox and WebKit (Safari's engine). `playwright.config.ts` starts `e2e/serve.mjs` to serve `build/`. For one browser, use `npm test -- --project=chromium`. Install the browsers once with `npx playwright install`.
+
+`.github/workflows/test.yml` runs them on every pull request, and `deploy.yml` runs them again before deploying.
 
 ## Architecture
 
@@ -51,7 +56,7 @@ Keep WCAG AA in mind for every change: visible focus styles, text contrast of at
 
 ### Deployment
 - `next.config.ts` sets `output: "export"` and `distDir: "build"`
-- GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys on every push to `main` that changes `src/`, `public/`, `package.json`, `package-lock.json`, `yarn.lock` or workflow files
+- GitHub Actions (`.github/workflows/deploy.yml`) runs the browser tests, then builds and deploys, on every push to `main` that changes `src/`, `public/`, `package.json`, `package-lock.json`, `yarn.lock` or workflow files
   - Documentation changes (CLAUDE.md, README.md) do NOT trigger deployment
-  - Every such push to `main` goes live, so use a branch and PR for anything you want to review first
+  - Every such push to `main` goes live if the tests pass, so use a branch and PR for anything you want to review first
 - `public/CNAME` keeps the custom domain (josephbarkie.com) after each deploy

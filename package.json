@@ -23,7 +23,8 @@
     "build": "next build",
     "start": "npx serve@latest ./build",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build --dotfiles"
+    "deploy": "gh-pages -d build --dotfiles",
+    "test": "playwright test"
   },
   "eslintConfig": {
     "extends": [
@@ -44,6 +45,7 @@
     ]
   },
   "devDependencies": {
+    "@playwright/test": "1.63.0",
     "@types/bootstrap": "^5.2.10",
     "@types/node": "^25.1.0",
     "@types/react": "^19.2.10",
