@@ -2,7 +2,7 @@ import React from "react";
 
 export default function NotFound() {
     return (
-        <div>
+        <main className="portfolio-not-found">
             <section className="resume-section">
                 <div className="resume-section-content">
                     <h1 className="text-primary">
@@ -13,6 +13,6 @@ export default function NotFound() {
                     </p>
                 </div>
             </section>
-        </div>
+        </main>
     );
 }

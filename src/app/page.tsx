@@ -1,5 +1,5 @@
-import { ClientOnly } from "./client";
+import { ClientApp } from "./client";
 
 export default function Page() {
-  return <ClientOnly />;
+  return <ClientApp />;
 }

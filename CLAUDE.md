@@ -18,7 +18,7 @@ npm run deploy   # Build and deploy to GitHub Pages (gh-pages branch)
 
 ## Testing
 
-Playwright tests in `e2e/` cover navigation and the scrollspy, at desktop and mobile sizes, in Chromium, Firefox and WebKit (Safari's engine). `playwright.config.ts` starts `e2e/serve.mjs` to serve `build/`. For one browser, use `npm test -- --project=chromium`. Install the browsers once with `npx playwright install`.
+Playwright tests in `e2e/` cover navigation, the scrollspy and the 404 page, at desktop and mobile sizes, in Chromium, Firefox and WebKit (Safari's engine). `playwright.config.ts` starts `e2e/serve.mjs` to serve `build/`. For one browser, use `npm test -- --project=chromium`. Install the browsers once with `npx playwright install`.
 
 `.github/workflows/test.yml` runs them. `pull-request.yml` calls it on every pull request, and `deploy.yml` calls it again before deploying.
 
@@ -26,8 +26,9 @@ Playwright tests in `e2e/` cover navigation and the scrollspy, at desktop and mo
 
 ### Entry points
 - **src/app/layout.tsx** - Root layout: metadata, fonts (Sofia Sans Extra Condensed, Mulish), Bootstrap and Font Awesome CSS
-- **src/app/page.tsx** - Renders `ClientOnly` from `src/app/client.tsx`, which loads `src/App.js` with `next/dynamic` and `ssr: false`, so the whole app renders in the browser
-- **src/App.js** - Validates the route (only "/" is valid, otherwise `NotFound`), then renders the skip link, `Sidebar` and `Page`
+- **src/app/page.tsx** - Renders `ClientApp` from `src/app/client.tsx`, which loads `src/App.js` with `next/dynamic`. The app is pre-rendered into `index.html` at build time, then hydrated in the browser, so components must not use `window` or `document` while rendering
+- **src/app/not-found.tsx** - Renders `NotFound`. The build exports it as `404.html`, which GitHub Pages serves for unknown addresses
+- **src/App.js** - Renders the skip link, `Sidebar` and `Page`
 
 ### Components (`src/components/`)
 - **Sidebar.js** - Nav with the section links. Desktop shows the headshot in a fixed sidebar; mobile uses a sticky top bar with a menu toggle. The menu's open state, Escape to close and closing on link click are all handled in React. No Bootstrap JS is loaded.
