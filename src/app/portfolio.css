@@ -3,7 +3,8 @@ body .App {
   --portfolio-accent: #a4470e;
   color: #495057;
 }
-.portfolio-main { width: 100%; min-width: 0; }
+/* The theme sets every main to half width. */
+.portfolio-main, .portfolio-not-found { width: 100%; min-width: 0; }
 /* The 404 page has no sidebar, so drop the space the theme reserves for it. */
 body:has(.portfolio-not-found) { padding: 0; }
 .App .text-primary { color: var(--portfolio-accent) !important; }

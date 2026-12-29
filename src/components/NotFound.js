@@ -8,8 +8,11 @@ export default function NotFound() {
                     <h1 className="text-primary">
                         Oops!
                     </h1>
-                    <p className="lead mb-5">
+                    <p className="lead">
                         The page you are looking for does not exist.
+                    </p>
+                    <p className="lead">
+                        <a className="text-primary" href="/">Go to the home page</a>
                     </p>
                 </div>
             </section>
