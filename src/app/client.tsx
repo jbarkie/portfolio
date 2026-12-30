@@ -2,8 +2,8 @@
 
 import dynamic from "next/dynamic";
 
-const App = dynamic(() => import("../App"), { ssr: false });
+const App = dynamic(() => import("../App"));
 
-export function ClientOnly() {
+export function ClientApp() {
   return <App />;
 }

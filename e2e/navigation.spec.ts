@@ -56,10 +56,13 @@ async function expectCurrent(page: Page, id: string) {
   await expect.poll(() => readCurrent(page)).toEqual({ announced: id, underlined: id });
 }
 
-// The app renders in the browser, so wait for it after each load.
+// The page is pre-rendered, so it is visible before its controls work. Wait for the
+// height that Sidebar.js sets once it is running in the browser.
 async function load(page: Page) {
   await page.goto('/');
   await expect(page.getByRole('main')).toBeVisible();
+  await page.waitForFunction(() =>
+    document.documentElement.style.getPropertyValue('--portfolio-sticky-height') !== '');
 }
 
 test.beforeEach(({ page }) => load(page));
